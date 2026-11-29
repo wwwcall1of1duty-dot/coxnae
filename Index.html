@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>COX AE CONNECTION</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #090b18;
+    color: white;
+}
+
+header {
+    padding: 25px 15px;
+    text-align: center;
+    background: #15172b;
+    border-bottom: 2px solid #9b4dff;
+}
+
+header h1 {
+    color: #b56aff;
+    margin: 0;
+    font-size: 27px;
+}
+
+header p {
+    color: #aaa;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 17px;
+    background: #101326;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 15px;
+    background: linear-gradient(135deg,#26104b,#101a42);
+}
+
+.hero h2 {
+    font-size: 30px;
+}
+
+.hero p {
+    color: #ccc;
+}
+
+.container {
+    padding: 25px 18px;
+}
+
+.search {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #6541a5;
+    background: #171a30;
+    color: white;
+    margin: 15px 0 25px;
+}
+
+.connections {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #171a30;
+    border: 1px solid #39305b;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+}
+
+.card .emoji {
+    font-size: 45px;
+}
+
+.card h3 {
+    color: #c28aff;
+}
+
+.card p {
+    color: #bbb;
+}
+
+button {
+    background: linear-gradient(90deg,#8b3dff,#d14dff);
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+.status {
+    text-align: center;
+    margin-top: 25px;
+    padding: 20px;
+    background: #171a30;
+    border-radius: 12px;
+    color: #b56aff;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #15172b;
+    color: #999;
+    margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>COX AE CONNECTION</h1>
+    <p>Connect • Discover • Enjoy</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#connections">Connections</a>
+    <a href="#about">About</a>
+</nav>
+
+<section class="hero" id="home">
+
+    <h2>WELCOME TO COX AE</h2>
+
+    <p>
+        Choose your favorite connection
+        and discover something new.
+    </p>
+
+    <button onclick="goConnections()">
+        START CONNECTION
+    </button>
+
+</section>
+
+<section class="container" id="connections">
+
+    <h2>Choose Your Connection</h2>
+
+    <input
+        class="search"
+        id="search"
+        type="text"
+        placeholder="Search connection..."
+        oninput="searchConnections()"
+    >
+
+    <div class="connections">
+
+        <div class="card">
+            <div class="emoji">💜</div>
+            <h3>ZUCHU CONNECTION</h3>
+            <p>Explore Zuchu connection.</p>
+            <button onclick="connect('Zuchu')">
+                CONNECT
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🔥</div>
+            <h3>MONDI CONNECTION</h3>
+            <p>Explore Mondi connection.</p>
+            <button onclick="connect('Mondi')">
+                CONNECT
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🌍</div>
+            <h3>SOMADIAN CONNECTION</h3>
+            <p>Explore Somadian connection.</p>
+            <button onclick="connect('Somadian')">
+                CONNECT
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="emoji">⭐</div>
+            <h3>KIKWETE CONNECTION</h3>
+            <p>Explore Kikwete connection.</p>
+            <button onclick="connect('Kikwete')">
+                CONNECT
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="emoji">👑</div>
+            <h3>SAMIA CONNECTION</h3>
+            <p>Explore Samia connection.</p>
+            <button onclick="connect('Samia')">
+                CONNECT
+            </button>
+        </div>
+
+    </div>
+
+    <div class="status" id="status">
+        Connection status: Waiting...
+    </div>
+
+</section>
+
+<section class="container" id="about">
+    <h2>About COX AE</h2>
+    <p>
+        COX AE CONNECTION is a platform
+        for exploring different connection categories.
+    </p>
+</section>
+
+<footer>
+    © 2026 COX AE CONNECTION
+</footer>
+
+<script>
+
+function goConnections() {
+    document.getElementById("connections")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+function connect(name) {
+
+    document.getElementById("status").innerHTML =
+    "You selected " + name +
+    " Connection. Ready to continue!";
+
+}
+
+function searchConnections() {
+
+    let search = document
+    .getElementById("search")
+    .value.toLowerCase();
+
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+
+        card.style.display =
+        card.innerText.toLowerCase().includes(search)
+        ? "block" : "none";
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
